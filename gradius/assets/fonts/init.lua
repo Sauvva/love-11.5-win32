@@ -1,0 +1,1 @@
+font = love.graphics.newFont( "assets/fonts/font.ttf" )

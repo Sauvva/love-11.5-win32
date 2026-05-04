@@ -1,0 +1,8 @@
+require("engine.extensions")
+require("engine.collision")
+require("engine.graphics")
+require("engine.audio")
+require("engine.input")
+require("engine.components")
+require("engine.debug")
+require("engine.levelmanager")

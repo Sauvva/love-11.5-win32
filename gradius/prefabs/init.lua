@@ -1,0 +1,7 @@
+require("prefabs.enemy")
+require("prefabs.player")
+require("prefabs.powerup")
+require("prefabs.formations")
+require("prefabs.bullets")
+require("prefabs.ui")
+require("prefabs.terrain")
