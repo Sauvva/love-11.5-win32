@@ -17,7 +17,7 @@ level0 = function()
     root = {}
     root.children = {}
     print("level 0")
-    local player = new_player(1)
+    player = new_player(1)
     move_to(player,10,150)
     spawn(root,player)
     spawn(root,ui.powerups())

@@ -1,6 +1,6 @@
 TERRAIN = {}
 TERRAIN.vars = {}
-TERRAIN.vars.hspeed = -2
+TERRAIN.vars.hspeed = -1
 TERRAIN.vars.vspeed = 0
 
 new_terrain = function(delay,terrain_func,x,y)

@@ -5,7 +5,7 @@ MAX_OPTION = 4
 function init_game()
     self = game
     self.data = {}
-    self.data.points = 0
+    self.data.points = 5
     self.data.speed = 2
     self.data.missile = 0
     self.data.double = 0
@@ -61,22 +61,31 @@ new_player = function(delay)
         
         bound_box(self,{x=12,y=16,x2=12,y2=20})
         
-        if (self.released_fire or game.data.autofire) and shot_button and #FACTORY.bullet.active < MAX_BULLETS and self.timers.bullet<1 then
+        if (self.released_fire or game.data.autofire) and shot_button and self.timers.bullet<1 then
             self.timers.bullet = game.data.firerate
-            local spawned = BULLETS.player_bullet()
-            spawn(self.parent,spawned)
-            move_to(spawned,self.transform.x,self.transform.y)
-            if game.data.double==1 and #FACTORY.bullet_diagonal.active < MAX_BULLETS then
-                local spawned = BULLETS.double_bullet()
-                spawn(self.parent,spawned)
+            local shots_fired = false
+            local spawned = factory_pop(FACTORY.bullet)
+            if spawned then
+                spawn(root,spawned)
                 move_to(spawned,self.transform.x,self.transform.y)
+                shots_fired = true
             end
-            play_sound(sfx.shot)
+            if game.data.double==1 then
+                local spawned = factory_pop(FACTORY.double_bullet)
+                if spawned then
+                    spawn(root,spawned)
+                    move_to(spawned,self.transform.x,self.transform.y)
+                    shots_fired = true
+                end
+            end
+            if shots_fired == true then
+                play_sound(sfx.shot)
+            end
             self.released_fire = false
         end
 
         if power_button then
-            self.buy_powerup()
+            self.buy_powerup(self)
         end
 
         for _,powerup in pairs(check_collisions(self,"powerup")) do
@@ -106,8 +115,8 @@ new_player = function(delay)
     end
 
     self.die = function(self)
+        add_event(100,level0)
         despawn(self)
-        level0()
     end
 
     self.buy_powerup = function(self)
@@ -128,6 +137,9 @@ new_player = function(delay)
         elseif game.data.points == 5 and game.data.option<MAX_OPTION then
             game.data.option = game.data.option + 1
             game.data.points = 0
+            local spawned = OPTION.create()
+            spawn(root,spawned)
+            move_to(spawned,self.transform.x,self.transform.y)
         elseif game.data.points == 6 and game.data.shield == 0 then
             game.data.shield = 40
             game.data.points = 0

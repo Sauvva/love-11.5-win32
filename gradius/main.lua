@@ -5,15 +5,16 @@ require("levels")
 frames = 0
 window_title = "game"
 debugmode = false
--- Load some default values for our rectangle.
+events = {}
+
 function love.load()
-    level0()
     canvas1 = love.graphics.newCanvas()
     local width, height, flags = love.window.getMode( )
     width = 256
     height = 240
     scale = 2
     love.window.setMode( scale*width, scale*height, flags )
+    level0()
 end
 
 function recursive_update(scene,dt)
@@ -60,6 +61,14 @@ function love.update(dt)
     end
     local fps = love.timer.getFPS( )
     love.window.setTitle(window_title.." ("..fps.." fps)") --("..frames.." framecount)")
+    for _,event in pairs(events) do
+        if event.timer > 0 then
+            event.timer = event.timer-1
+        elseif type(event.run) == "function" then
+            event.run()
+            table.remove_obj(events,event)
+        end
+    end
 end
 -- Draw a coloured rectangle.
 function love.draw()

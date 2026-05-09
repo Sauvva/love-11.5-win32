@@ -1,17 +1,8 @@
-FACTORY = {}
 BULLETS = {}
-function reset_factory()
-    FACTORY.bullet = {active={},inactive={}}
-    FACTORY.bullet_diagonal = {active={},inactive={}}
-    FACTORY.laser = {}
-end
-function BULLETS.player_bullet()
-    local my_factory = FACTORY.bullet
-    if #my_factory.inactive > 0 then
-        self = table.remove(my_factory.inactive)
-    end
-    self = {}
-    table.insert(my_factory.active,self)
+
+BULLETS.bullet = function ()
+    local self = {}
+    self.factory = nil
     self.speed = 4
     self.delay = 0
     self.transform = new_transform(0,0,8,8)
@@ -47,21 +38,16 @@ function BULLETS.player_bullet()
     end
 
     self.die = function(self)
-        table.insert(my_factory.inactive,self)
-        table.remove_obj(my_factory.active,self)
+        table.insert(self.factory.inactive,self)
+        table.remove_obj(self.factory.active,self)
         despawn(self)
     end
 
     return self
 end
-
-function BULLETS.double_bullet()
-    local my_factory = FACTORY.bullet_diagonal
-    if #my_factory.inactive > 0 then
-        self = table.remove(my_factory.inactive)
-    end
-    self = {}
-    table.insert(my_factory.active,self)
+BULLETS.double_bullet = function()
+    local self = {}
+    self.factory=nil
     self.speed = 4
     self.v_speed = -3
     self.delay = 0
@@ -74,7 +60,7 @@ function BULLETS.double_bullet()
             return
         end
         self.sheet = sprite_sheets.player_sprites
-        self.quad = quads.player_bullet
+        self.quad = quads.player_bullet_double
         move_by(self,self.speed,self.v_speed)
         if out_of_bounds( self.transform.x,self.transform.y) then
             self.die(self)
@@ -98,8 +84,8 @@ function BULLETS.double_bullet()
     end
 
     self.die = function(self)
-        table.insert(my_factory.inactive,self)
-        table.remove_obj(my_factory.active,self)
+        table.insert(self.factory.inactive,self)
+        table.remove_obj(self.factory.active,self)
         despawn(self)
     end
 
