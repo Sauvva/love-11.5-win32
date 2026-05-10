@@ -6,7 +6,7 @@ function init_game()
     self = game
     self.data = {}
     self.data.points = 5
-    self.data.speed = 2
+    self.data.speed = 1
     self.data.missile = 0
     self.data.double = 0
     self.data.laser = 0
@@ -89,8 +89,12 @@ new_player = function(delay)
         end
 
         for _,powerup in pairs(check_collisions(self,"powerup")) do
-            game.data.points = game.data.points+1 
             powerup.die(powerup)
+            if game.data.points <6 then
+                game.data.points = game.data.points+1
+            else
+                game.data.points=1
+            end
             --print(game.data.points)
         end
         for _,damage_source in pairs(check_collisions(self,{"enemy","bullet","terrain"})) do
