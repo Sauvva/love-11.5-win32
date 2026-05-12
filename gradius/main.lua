@@ -12,7 +12,7 @@ function love.load()
     local width, height, flags = love.window.getMode( )
     width = 256
     height = 240
-    scale = 2
+    scale = 3
     love.window.setMode( scale*width, scale*height, flags )
     level0()
 end

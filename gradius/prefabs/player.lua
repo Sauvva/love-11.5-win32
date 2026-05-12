@@ -15,6 +15,7 @@ function init_game()
     self.data.score = 0
     self.data.firerate = 4
     self.data.autofire = false
+    last_option = nil
     reset_factory()
 end
 
@@ -50,7 +51,8 @@ new_player = function(delay)
         local speed = math.floor(1+game.data.speed*0.5)
         --print(speed)
         move_by(self,axis.x*speed,axis.y*speed)
-        
+        --move terrain
+        TERRAIN.update()
         if axis.y<0 then
             self.quad = quads.ship_up
         elseif axis.y>0 then
@@ -140,9 +142,15 @@ new_player = function(delay)
             game.data.points = 0
         elseif game.data.points == 5 and game.data.option<MAX_OPTION then
             game.data.option = game.data.option + 1
-            game.data.points = 0
+            --game.data.points = 0
             local spawned = OPTION.create()
             spawn(root,spawned)
+            if last_option ~= nil then
+                spawned.follow = last_option
+            else
+                spawned.follow = player
+            end
+            last_option = spawned
             move_to(spawned,self.transform.x,self.transform.y)
         elseif game.data.points == 6 and game.data.shield == 0 then
             game.data.shield = 40

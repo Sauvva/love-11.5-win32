@@ -38,5 +38,3 @@ end
 
 FACTORY.bullet = new_factory(BULLETS.bullet,3)
 FACTORY.double_bullet = new_factory(BULLETS.double_bullet,3)
-FACTORY.option1_bullet = new_factory(BULLETS.bullet,3)
-FACTORY.option1_double_bullet = new_factory(BULLETS.double_bullet,3)

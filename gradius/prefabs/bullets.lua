@@ -38,8 +38,10 @@ BULLETS.bullet = function ()
     end
 
     self.die = function(self)
-        table.insert(self.factory.inactive,self)
-        table.remove_obj(self.factory.active,self)
+        if self and self.factory then
+            table.insert(self.factory.inactive,self)
+            table.remove_obj(self.factory.active,self)
+        end
         despawn(self)
     end
 

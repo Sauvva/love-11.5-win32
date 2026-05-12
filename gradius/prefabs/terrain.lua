@@ -1,11 +1,25 @@
 TERRAIN = {}
 TERRAIN.vars = {}
+TERRAIN.vars.xoffset=0
+TERRAIN.vars.yoffset=0
 TERRAIN.vars.hspeed = -1
 TERRAIN.vars.vspeed = 0
 
+TERRAIN.update = function()
+    TERRAIN.vars.xoffset=TERRAIN.vars.xoffset+TERRAIN.vars.hspeed
+    TERRAIN.vars.yoffset=TERRAIN.vars.yoffset+TERRAIN.vars.vspeed
+end
+TERRAIN.draw = function(self,dt)
+    local x,y,r,sx,sy,ox,oy,kx,ky = self.transform.x,self.transform.y,0,1,1,self.transform.ox,self.transform.oy,0,0
+    love.graphics.draw(self.sheet,self.quad,x,y,r,sx,sy,ox,oy,kx,ky)
+    --love.graphics.ellipse( "fill", self.transform.x, self.transform.y, 4, 4)
+    draw_colliders(self)
+end
 new_terrain = function(delay,terrain_func,x,y)
     local terrain = terrain_func()
-    move_to(terrain,x,y)
+    terrain.offset= {x=0,y=0}
+    terrain.offset.x=x
+    terrain.offset.y=y
     return terrain
 end
 
@@ -17,14 +31,10 @@ TERRAIN.bottom1 = function()
     self.sheet = sprite_sheets.mountains
     self.quad = quads.terrain_bottom_1
     self.update = function()
-        move_by(self,TERRAIN.vars.hspeed,TERRAIN.vars.vspeed)
+        move_to(self,TERRAIN.vars.xoffset+self.offset.x,TERRAIN.vars.yoffset+self.offset.y)
+        print(self.transform.x)
     end
-    self.draw = function(self,dt)
-        local x,y,r,sx,sy,ox,oy,kx,ky = self.transform.x,self.transform.y,0,1,1,self.transform.ox,self.transform.oy,0,0
-        love.graphics.draw(self.sheet,self.quad,x,y,r,sx,sy,ox,oy,kx,ky)
-        --love.graphics.ellipse( "fill", self.transform.x, self.transform.y, 4, 4)
-        draw_colliders(self)
-    end
+    self.draw = TERRAIN.draw
     return self
 end
 TERRAIN.bottom2 = function()

@@ -13,6 +13,8 @@ OPTION.create = function()
     self.frames = 0
     self.quad = quads.option1
     self.timers = {bullet = 0}
+    self.bullet = new_factory(BULLETS.bullet,3)
+    self.double_bullet = new_factory(BULLETS.double_bullet,3)
     add_collider(self,-8,-8,16,16)
 
     self.update = function(self,dt)
@@ -22,11 +24,11 @@ OPTION.create = function()
         end
         --folow player
         local lastpos = self.timestamps[#self.timestamps]
-        if  lastpos==nil or lastpos.x~=player.transform.x or lastpos.y ~= player.transform.y then
-            table.insert(self.timestamps,{x=player.transform.x,y=player.transform.y})
+        if  lastpos==nil or lastpos.x~=self.follow.transform.x or lastpos.y ~= self.follow.transform.y then
+            table.insert(self.timestamps,{x=self.follow.transform.x,y=self.follow.transform.y})
         end
 
-        if #self.timestamps > 12 then
+        if #self.timestamps > 7 then
             local pos = table.remove(self.timestamps,1)
             move_to(self,pos.x,pos.y)
         end
@@ -51,13 +53,13 @@ OPTION.create = function()
         end
         if (self.released_fire or game.data.autofire) and shot_button and self.timers.bullet<1 then
             self.timers.bullet = game.data.firerate
-            local spawned = factory_pop(FACTORY.option1_bullet)
+            local spawned = factory_pop(self.bullet)
             if spawned then
                 spawn(self.parent,spawned)
                 move_to(spawned,self.transform.x,self.transform.y)
             end
             if game.data.double==1 then
-                local spawned = factory_pop(FACTORY.option1_double_bullet)
+                local spawned = factory_pop(self.double_bullet)
                 spawn(self.parent,spawned)
                 move_to(spawned,self.transform.x,self.transform.y)
             end
