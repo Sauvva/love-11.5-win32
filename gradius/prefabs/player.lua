@@ -51,8 +51,6 @@ new_player = function(delay)
         local speed = math.floor(1+game.data.speed*0.5)
         --print(speed)
         move_by(self,axis.x*speed,axis.y*speed)
-        --move terrain
-        TERRAIN.update()
         if axis.y<0 then
             self.quad = quads.ship_up
         elseif axis.y>0 then
@@ -121,7 +119,7 @@ new_player = function(delay)
     end
 
     self.die = function(self)
-        add_event(100,level0)
+        EVENTS.add(100,level0)
         despawn(self)
     end
 

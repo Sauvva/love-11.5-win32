@@ -10,7 +10,10 @@ TERRAIN.update = function()
     TERRAIN.vars.yoffset=TERRAIN.vars.yoffset+TERRAIN.vars.vspeed
 end
 TERRAIN.draw = function(self,dt)
-    local x,y,r,sx,sy,ox,oy,kx,ky = self.transform.x,self.transform.y,0,1,1,self.transform.ox,self.transform.oy,0,0
+    if self.transform.x>256 or self.transform.x < -200 then
+        return
+    end
+    local x,y,r,sx,sy,ox,oy,kx,ky = self.offset.x+TERRAIN.vars.xoffset,self.offset.y+TERRAIN.vars.yoffset,0,1,1,self.transform.ox,self.transform.oy,0,0
     love.graphics.draw(self.sheet,self.quad,x,y,r,sx,sy,ox,oy,kx,ky)
     --love.graphics.ellipse( "fill", self.transform.x, self.transform.y, 4, 4)
     draw_colliders(self)
@@ -24,7 +27,7 @@ new_terrain = function(delay,terrain_func,x,y)
 end
 
 TERRAIN.bottom1 = function()
-    local self={}
+    local self = {}
     self.tags = {"terrain"}
     add_collider(self,0,16,160,16)
     add_transform(self,0,0,0,0)
