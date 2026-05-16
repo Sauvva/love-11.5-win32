@@ -1,5 +1,5 @@
 OPTION = {}
-
+OPTION.timestamps = 5
 OPTION.factory = {active={},inactive={}}
 OPTION.bullet_factory = {active={},inactive={}}
 OPTION.bullet_diagonal_factory = {active={},inactive={}}
@@ -11,6 +11,7 @@ OPTION.create = function()
     self.transform = new_transform(0,0,8,8)
     self.timestamps = {}
     self.frames = 0
+    self.sheet = sprite_sheets.option
     self.quad = quads.option1
     self.timers = {bullet = 0}
     self.bullet = new_factory(BULLETS.bullet,3)
@@ -28,12 +29,11 @@ OPTION.create = function()
             table.insert(self.timestamps,{x=self.follow.transform.x,y=self.follow.transform.y})
         end
 
-        if #self.timestamps > 7 then
+        if #self.timestamps > OPTION.timestamps then
             local pos = table.remove(self.timestamps,1)
             move_to(self,pos.x,pos.y)
         end
         --animation
-        self.sheet = sprite_sheets.player_sprites
         self.frames=self.frames+1
         if self.frames>3 then
             self.frames=0

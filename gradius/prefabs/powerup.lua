@@ -5,6 +5,7 @@ new_powerup = function()
     self.speed = 2
     self.framecount = 0
     self.tags = {"powerup"}
+    self.sheet = sprite_sheets.powerup
     add_collider(self,-8,-8,16,16)
 
     self.update = function(self,dt)
@@ -21,7 +22,6 @@ new_powerup = function()
         if self.frames[self.animation_frame]==nil then
             self.animation_frame = 1
         end
-        self.sheet = sprite_sheets.player_sprites
         self.quad = self.frames[self.animation_frame]
         local x,y,r,sx,sy,ox,oy,kx,ky = self.transform.x,self.transform.y,0,1,1,self.transform.ox,self.transform.oy,0,0
         love.graphics.draw(self.sheet,self.quad,x,y,r,sx,sy,ox,oy,kx,ky)

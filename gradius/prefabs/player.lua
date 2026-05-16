@@ -2,6 +2,7 @@ game = {}
 MAX_BULLETS = 3
 MAX_SPEED = 5
 MAX_OPTION = 4
+
 function init_game()
     self = game
     self.data = {}
@@ -18,14 +19,45 @@ function init_game()
     last_option = nil
     reset_factory()
 end
+PLAYER = {}
 
-new_player = function(delay)
+PLAYER.explosion = function(delay)
+    local self = {}
+    self.transform = new_transform(0,0,16,8)
+    self.sheet = sprite_sheets.player_death
+    self.quad = quads.player_death1
+    self.animation_time = 0
+    self.duration = 30
+    self.update = function(self,dt)
+        --animation
+        local animation_len = 30
+        local animation_frames = 4
+        local animation_frame = 1 + math.floor(self.animation_time / (animation_len/animation_frames))
+        self.quad = quads["player_death"..animation_frame] or quads.ship_death1
+        self.animation_time = clock(self.animation_time+1,animation_len)
+        self.duration = self.duration-1
+        if self.duration <=0  then
+            despawn(self)
+            print("despawn")
+        end
+    end
+    self.draw = function(self,dt)
+        if self.quad == nil then return end
+        local x,y,r,sx,sy,ox,oy,kx,ky = self.transform.x,self.transform.y,0,1,1,self.transform.ox,self.transform.oy,0,0
+        --love.graphics.ellipse( "fill", x, y, 2, 2)
+        love.graphics.draw(self.sheet,self.quad,x,y,r,sx,sy,ox,oy,kx,ky)
+        draw_colliders(self)
+    end
+    return self
+end
+
+PLAYER.spawn = function(delay)
     local self = {}
     self.delay = delay
     self.name = "player"
     self.transform = new_transform(0,0,16,8)
     add_collider(self,-8,-4,16,8)
-    self.sheet = sprite_sheets.player_sprites
+    self.sheet = sprite_sheets.vic_viper
     self.quad = quads.ship_neutral
     self.tags = {"player"}
     self.depth = 0
@@ -38,7 +70,7 @@ new_player = function(delay)
         end
         
         for key,timer in pairs(self.timers) do
-            self.timers[key] = self.timers[key]-1
+            self.timers[key] = clamp(self.timers[key]-1,0,self.timers[key])
         end
 
         local axis = Input.axis(1)
@@ -120,6 +152,13 @@ new_player = function(delay)
 
     self.die = function(self)
         EVENTS.add(100,level0)
+        local spawned = PLAYER.explosion()
+        TERRAIN.vars.hspeed = 0
+        TERRAIN.vars.vspeed = 0
+        if spawned then
+            spawn(root,spawned)
+            move_to(spawned,self.transform.x,self.transform.y)
+        end
         despawn(self)
     end
 

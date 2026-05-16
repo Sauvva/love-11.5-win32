@@ -13,7 +13,7 @@ BULLETS.bullet = function ()
             delay = delay - 1
             return
         end
-        self.sheet = sprite_sheets.player_sprites
+        self.sheet = sprite_sheets.bullets
         self.quad = quads.player_bullet
         move_by(self,self.speed,0)
         if out_of_bounds( self.transform.x,self.transform.y) then
@@ -61,7 +61,7 @@ BULLETS.double_bullet = function()
             delay = delay - 1
             return
         end
-        self.sheet = sprite_sheets.player_sprites
+        self.sheet = sprite_sheets.bullets
         self.quad = quads.player_bullet_double
         move_by(self,self.speed,self.v_speed)
         if out_of_bounds( self.transform.x,self.transform.y) then
@@ -86,9 +86,11 @@ BULLETS.double_bullet = function()
     end
 
     self.die = function(self)
-        table.insert(self.factory.inactive,self)
-        table.remove_obj(self.factory.active,self)
-        despawn(self)
+        if self then
+            table.insert(self.factory.inactive,self)
+            table.remove_obj(self.factory.active,self)
+            despawn(self)
+        end
     end
 
     return self

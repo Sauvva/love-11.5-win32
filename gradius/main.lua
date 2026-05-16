@@ -2,12 +2,12 @@ require("engine")
 require("assets")
 require("prefabs")
 require("levels")
-frames = 0
-window_title = "game"
-debugmode = false
-events = {}
 
 function love.load()
+    frames = 0
+    window_title = "game"
+    debugmode = false
+    events = {}
     canvas1 = love.graphics.newCanvas()
     local width, height, flags = love.window.getMode( )
     width = 256
@@ -26,17 +26,18 @@ end
 function love.update(dt)
     frames=frames+1
     local fps = love.timer.getFPS( )
+    --move terrain
+    TERRAIN.update()
+    --check for events
+    EVENTS.process()
     love.window.setTitle(window_title.." ("..fps.." fps)") --("..frames.." framecount)")
     if root.children then
         for _,child in pairs(root.children) do
             child:update(dt)
         end
     end
-    --move terrain
-    TERRAIN.update()
-    EVENTS.process()
 end
--- Draw a coloured rectangle.
+
 function love.draw()
     if root then
         table.sort(root.children,depth_compare)

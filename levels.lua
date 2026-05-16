@@ -2,8 +2,10 @@ level1 = function()
     print("level 1")
     TERRAIN.vars.xoffset=0
     TERRAIN.vars.yoffset=0
+    TERRAIN.vars.hspeed = -1
     local x=320
     while x<10000 do
+        spawn(root,new_terrain(0,TERRAIN.top2,x,0))
         spawn(root,new_terrain(0,TERRAIN.bottom2,x,192))
         x=x+160
     end
